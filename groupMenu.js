@@ -1,5 +1,5 @@
-const config = require("./config");
-const settingsStore = require("./settingsStore");
+const config = require("../config");
+const settingsStore = require("../lib/settingsStore");
 const { DIVIDER } = require("./mainMenu");
 
 // Returns true/false, checking whether the LINKED account (the bot's own

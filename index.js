@@ -7,18 +7,19 @@ const {
 } = require("@whiskeysockets/baileys");
 const { Boom } = require("@hapi/boom");
 const pino = require("pino");
+const fs = require("fs");
 
 const config = require("./config");
-const messageStore = require("./messageStore");
-const settingsStore = require("./settingsStore");
-const i18n = require("./i18n");
-const autodelPatterns = require("./autodelPatterns");
-const mainMenu = require("./mainMenu");
-const groupMenu = require("./groupMenu");
-const pairingState = require("./pairingState");
-const { startWebServer } = require("./webServer");
-const media = require("./media");
-const broadcastManager = require("./broadcastManager");
+const messageStore = require("./lib/messageStore");
+const settingsStore = require("./lib/settingsStore");
+const i18n = require("./lib/i18n");
+const autodelPatterns = require("./lib/autodelPatterns");
+const mainMenu = require("./commands/mainMenu");
+const groupMenu = require("./commands/groupMenu");
+const pairingState = require("./lib/pairingState");
+const { startWebServer } = require("./lib/webServer");
+const media = require("./lib/media");
+const broadcastManager = require("./lib/broadcastManager");
 
 const logger = pino({ level: "silent" }); // set to "info" while debugging
 
@@ -50,9 +51,26 @@ async function startBot() {
     if (connection === "close") {
       pairingState.markDisconnected();
       const statusCode = new Boom(lastDisconnect?.error)?.output?.statusCode;
-      const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
-      console.log("Connection closed.", statusCode, "Reconnecting:", shouldReconnect);
-      if (shouldReconnect) startBot();
+      const isLoggedOut = statusCode === DisconnectReason.loggedOut;
+      console.log("Connection closed.", statusCode, "Reconnecting: true");
+
+      if (isLoggedOut) {
+        // WhatsApp invalidated this session (device unlinked, conflicting
+        // session, or stale/incompatible credentials). The old code just
+        // stopped here and left the bot dead until a manual redeploy —
+        // instead, wipe the stale creds and come back up ready for a
+        // fresh pairing code.
+        try {
+          fs.rmSync(config.SESSION_DIR, { recursive: true, force: true });
+          console.log("Session was logged out by WhatsApp. Cleared stale credentials — request a new pairing code to relink.");
+        } catch (err) {
+          console.error("Failed to clear stale session dir:", err.message);
+        }
+      }
+
+      // Small delay avoids a tight crash-restart loop hammering WhatsApp's
+      // servers if something is immediately kicking the connection.
+      setTimeout(startBot, isLoggedOut ? 3000 : 1000);
     } else if (connection === "open") {
       console.log(`${config.BOT_NAME} connected.`);
       pairingState.markConnected();

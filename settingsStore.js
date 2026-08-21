@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const STORE_PATH = path.join(__dirname, "data", "settings.json");
+const STORE_PATH = path.join(__dirname, "..", "data", "settings.json");
 
 // Single JSON file holding both global toggles (mode, language, autotyping,
 // etc.) and per-group toggles (welcome, autodel), so everything in this

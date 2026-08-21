@@ -1,8 +1,8 @@
-const config = require("./config");
-const { getUptimeString } = require("./uptime");
-const { isAntideleteEnabled, setAntidelete } = require("./messageStore");
-const settingsStore = require("./settingsStore");
-const i18n = require("./i18n");
+const config = require("../config");
+const { getUptimeString } = require("../lib/uptime");
+const { isAntideleteEnabled, setAntidelete } = require("../lib/messageStore");
+const settingsStore = require("../lib/settingsStore");
+const i18n = require("../lib/i18n");
 
 // Bold Unicode styling stands in for the requested "seven segment" look —
 // WhatsApp text has no real seven-segment font, this is the closest
