@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const config = require("../config");
+const config = require("./config");
 
 // Keeps the last N messages per chat in memory so that when WhatsApp sends
 // a "message revoked" (delete for everyone) protocol message, we can look up

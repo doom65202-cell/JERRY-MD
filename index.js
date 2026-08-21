@@ -9,16 +9,16 @@ const { Boom } = require("@hapi/boom");
 const pino = require("pino");
 
 const config = require("./config");
-const messageStore = require("./lib/messageStore");
-const settingsStore = require("./lib/settingsStore");
-const i18n = require("./lib/i18n");
-const autodelPatterns = require("./lib/autodelPatterns");
-const mainMenu = require("./commands/mainMenu");
-const groupMenu = require("./commands/groupMenu");
-const pairingState = require("./lib/pairingState");
-const { startWebServer } = require("./lib/webServer");
-const media = require("./lib/media");
-const broadcastManager = require("./lib/broadcastManager");
+const messageStore = require("./messageStore");
+const settingsStore = require("./settingsStore");
+const i18n = require("./i18n");
+const autodelPatterns = require("./autodelPatterns");
+const mainMenu = require("./mainMenu");
+const groupMenu = require("./groupMenu");
+const pairingState = require("./pairingState");
+const { startWebServer } = require("./webServer");
+const media = require("./media");
+const broadcastManager = require("./broadcastManager");
 
 const logger = pino({ level: "silent" }); // set to "info" while debugging
 
