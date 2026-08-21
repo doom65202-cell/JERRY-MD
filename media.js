@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const MENU_IMAGE_PATH = path.join(__dirname, "..", "assets", "jerry.jpg");
+const MENU_IMAGE_PATH = path.join(__dirname, "jerry.jpg");
 let cachedBuffer = null;
 
 // Cached so we don't re-read from disk on every .menu/.alive call.
